@@ -1,0 +1,117 @@
+/* 🔝 Navbar Base */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #111;
+  z-index: 1000;
+  border-bottom: 1px solid #222;
+}
+
+/* Container */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+/* Logo */
+.logo img {
+  height: 55px;
+}
+
+/* Desktop Links */
+.nav-links {
+  display: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+}
+
+/* Hover underline */
+.nav-links a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: gold;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* CTA Button */
+.btn-nav {
+  background: gold;
+  color: #111 !important;
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+/* Hamburger */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background: #fff;
+  transition: 0.3s;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  transition: max-height 0.3s ease;
+}
+
+.mobile-menu a {
+  color: #fff;
+  padding: 15px 20px;
+  text-decoration: none;
+  border-bottom: 1px solid #222;
+}
+
+.mobile-menu a:hover {
+  background: #1a1a1a;
+}
+
+/* Active */
+.mobile-menu.active {
+  max-height: 300px;
+}
+
+/* 💻 Desktop */
+@media (min-width: 768px) {
+
+  .nav-links {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: none !important;
+  }
+
+}
